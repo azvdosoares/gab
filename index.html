@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gabarito Comentado – Eletricidade</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e5e7eb;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.page {
+    width: 90%;
+    max-width: 900px;
+    background: #020617;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+h2 { color: #38bdf8; }
+
+.formula { color: #facc15; margin-top: 15px; }
+.answer { color: #22c55e; font-weight: bold; margin-top: 10px; }
+.just { margin-top: 10px; }
+
+.controls {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    padding: 12px 25px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+button:hover { background: #0ea5e9; }
+
+.info {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+    <h2 id="titulo"></h2>
+    <p id="pergunta"></p>
+
+    <div class="formula" id="formula"></div>
+    <div class="answer" id="resposta"></div>
+    <div class="just" id="justificativa"></div>
+
+    <div class="controls">
+        <button onclick="anterior()">⬅ Anterior</button>
+        <button onclick="proxima()">Próximo ➡</button>
+    </div>
+
+    <div class="info" id="contador"></div>
+</div>
+
+<script>
+
+let questoes = [
+{t:"Questão 1",p:"Um resistor de 10Ω é ligado a uma fonte de 20V. Qual a corrente?",f:"I = V/R",r:"2 A",j:"20 ÷ 10 = 2"},
+{t:"Questão 2",p:"Corrente 2A e resistência 5Ω. Qual a tensão?",f:"V = R×I",r:"10 V",j:"5 × 2 = 10"},
+{t:"Questão 3",p:"120V e 3A. Qual a potência?",f:"P = V×I",r:"360 W",j:"120 × 3"},
+{t:"Questão 4",p:"60W e 12V. Corrente?",f:"I = P/V",r:"5 A",j:"60 ÷ 12"},
+{t:"Questão 5",p:"100W e 220V. Corrente?",f:"I = P/V",r:"0,45 A",j:"100 ÷ 220"},
+{t:"Questão 6",p:"10V e 2A. Resistência?",f:"R = V/I",r:"5 Ω",j:"10 ÷ 2"},
+{t:"Questão 7",p:"5500W e 220V. Corrente?",f:"I = P/V",r:"25 A",j:"5500 ÷ 220"},
+{t:"Questão 8",p:"8Ω e 4A. Tensão?",f:"V = R×I",r:"32 V",j:"8 × 4"},
+{t:"Questão 9",p:"110V e 2A. Potência?",f:"P = V×I",r:"220 W",j:"110 × 2"},
+{t:"Questão 10",p:"220V e 5A. Resistência?",f:"R = V/I",r:"44 Ω",j:"220 ÷ 5"},
+{t:"Questão 11",p:"15Ω e 45V. Corrente?",f:"I = V/R",r:"3 A",j:"45 ÷ 15"},
+{t:"Questão 12",p:"1000W e 127V. Corrente?",f:"I = P/V",r:"7,87 A",j:"1000 ÷ 127"},
+{t:"Questão 13",p:"12V e 3A. Potência?",f:"P = V×I",r:"36 W",j:"12 × 3"},
+{t:"Questão 14",p:"200W e 100V. Corrente?",f:"I = P/V",r:"2 A",j:"200 ÷ 100"},
+{t:"Questão 15",p:"20Ω e 3A. Tensão?",f:"V = R×I",r:"60 V",j:"20 × 3"},
+{t:"Questão 16",p:"25Ω e 2A. Tensão?",f:"V = R×I",r:"50 V",j:"25 × 2"},
+{t:"Questão 17",p:"1500W e 220V. Corrente?",f:"I = P/V",r:"6,82 A",j:"1500 ÷ 220"},
+{t:"Questão 18",p:"60V e 3A. Resistência?",f:"R = V/I",r:"20 Ω",j:"60 ÷ 3"},
+{t:"Questão 19",p:"220V e 10A. Potência?",f:"P = V×I",r:"2200 W",j:"220 × 10"},
+{t:"Questão 20",p:"9V e 3Ω. Corrente?",f:"I = V/R",r:"3 A",j:"9 ÷ 3"},
+{t:"Questão 21",p:"80W e 4A. Tensão?",f:"V = P/I",r:"20 V",j:"80 ÷ 4"},
+{t:"Questão 22",p:"220V e 2A. Potência?",f:"P = V×I",r:"440 W",j:"220 × 2"},
+{t:"Questão 23",p:"50Ω e 100V. Corrente?",f:"I = V/R",r:"2 A",j:"100 ÷ 50"},
+{t:"Questão 24",p:"100W e 10V. Resistência?",f:"R = V²/P",r:"1 Ω",j:"100 ÷ 100"},
+{t:"Questão 25",p:"127V e 635W. Corrente?",f:"I = P/V",r:"5 A",j:"635 ÷ 127"},
+{t:"Questão 26",p:"300W e 3A. Tensão?",f:"V = P/I",r:"100 V",j:"300 ÷ 3"},
+{t:"Questão 27",p:"5Ω e 6A. Potência?",f:"P = R×I²",r:"180 W",j:"5 × 36"},
+{t:"Questão 28",p:"90W e 30V. Corrente?",f:"I = P/V",r:"3 A",j:"90 ÷ 30"},
+{t:"Questão 29",p:"12Ω e 5A. Potência?",f:"P = R×I²",r:"300 W",j:"12 × 25"},
+{t:"Questão 30",p:"220V e 440W. Resistência?",f:"R = V²/P",r:"110 Ω",j:"48400 ÷ 440"},
+{t:"Questão 31",p:"101001 binário para decimal",f:"Potências de 2",r:"41",j:"32+8+1"},
+{t:"Questão 32",p:"Empurra elétrons",f:"Conceito",r:"Tensão",j:"Diferença de potencial"},
+{t:"Questão 33",p:"Fluxo de elétrons",f:"Conceito",r:"Corrente",j:"Movimento de carga"},
+{t:"Questão 34",p:"Oposição à corrente",f:"Conceito",r:"Resistência",j:"Dificulta passagem"},
+{t:"Questão 35",p:"Consumo de energia",f:"Conceito",r:"Potência",j:"Energia por tempo"},
+{t:"Questão 36",p:"Grandeza em ohms",f:"Conceito",r:"Resistência",j:"Medida da oposição"}
+];
+
+let index = 0;
+
+function carregar() {
+    let q = questoes[index];
+    document.getElementById("titulo").innerText = q.t;
+    document.getElementById("pergunta").innerText = q.p;
+    document.getElementById("formula").innerText = "Fórmula: " + q.f;
+    document.getElementById("resposta").innerText = "Resposta: " + q.r;
+    document.getElementById("justificativa").innerText = "Justificativa: " + q.j;
+    document.getElementById("contador").innerText = (index+1) + " de " + questoes.length;
+}
+
+function proxima() {
+    index = (index + 1) % questoes.length;
+    carregar();
+}
+
+function anterior() {
+    index = (index - 1 + questoes.length) % questoes.length;
+    carregar();
+}
+
+carregar();
+
+</script>
+
+</body>
+</html>
